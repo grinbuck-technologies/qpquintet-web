@@ -12,14 +12,14 @@ const publicSans = Public_Sans({
   weight: ["400", "500", "600", "700"],
 });
 
-/** Reserved for the live "QP" wordmark mark, matching the Cormorant Garamond + red gradient baked into /public/logo. */
+/** Used by EntityLockup for the QP letters and entity names, matching the Cormorant Garamond + red gradient baked into /public/logo. */
 const cormorantGaramond = Cormorant_Garamond({
   variable: "--font-wordmark",
   subsets: ["latin"],
-  weight: ["600"],
+  weight: ["300", "600"],
 });
 
-/** Used for section eyebrow labels (e.g. POSITIONING, FOCUS AREAS) — bolder and more structural than the body font. */
+/** Used for section eyebrow labels (e.g. POSITIONING, FOCUS AREAS): bolder and more structural than the body font. */
 const notoSans = Noto_Sans({
   variable: "--font-label",
   subsets: ["latin"],
@@ -34,8 +34,8 @@ const ibmPlexMono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: `${siteConfig.name} — ${siteConfig.tagline}`,
-    template: `%s — ${siteConfig.name}`,
+    default: `${siteConfig.name} · ${siteConfig.tagline}`,
+    template: `%s · ${siteConfig.name}`,
   },
   description: siteConfig.description,
 };

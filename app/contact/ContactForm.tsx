@@ -25,12 +25,12 @@ const INITIAL_VALUES: ContactFormValues = {
 };
 
 const FIELD_CLASSES =
-  "mt-2 w-full border border-line bg-paper px-4 py-3 text-sm text-ink placeholder:text-ink-soft/60";
+  "mt-2 w-full border border-line-strong bg-paper px-4 py-3.5 text-base text-ink placeholder:text-ink-soft/60";
 
 /**
  * Checks the form client-side before submission; mirrors, but doesn't
  * replace, the server-side checks in app/api/contact/route.ts. Organization
- * is intentionally not required — not every inquiry comes from a company.
+ * is intentionally not required: not every inquiry comes from a company.
  */
 function getValidationError(values: ContactFormValues): string | null {
   if (!values.name.trim() || !values.email.trim() || !values.message.trim()) {
@@ -68,7 +68,7 @@ function FormField({
     <div>
       <label
         htmlFor={id}
-        className="font-label block text-xs font-bold uppercase tracking-widest text-navy"
+        className="block font-mono text-xs uppercase tracking-[0.12em] text-ink"
       >
         {label}
         {required && (
@@ -154,19 +154,23 @@ export function ContactForm() {
 
   if (status === "success") {
     return (
-      <div className="border border-line bg-surface px-6 py-8">
-        <p className="font-label text-xs font-bold uppercase tracking-widest text-navy">
+      <div className="border border-line border-t-4 border-t-accent bg-paper p-8 md:p-12">
+        <p className="font-label text-xs font-bold uppercase tracking-widest text-accent">
           Message sent
         </p>
         <p className="mt-3 text-ink-soft">
-          Thanks for reaching out — we&apos;ll get back to you shortly.
+          Thanks for reaching out. We&apos;ll get back to you shortly.
         </p>
       </div>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-6">
+    <form
+      onSubmit={handleSubmit}
+      noValidate
+      className="space-y-6 border border-line border-t-4 border-t-accent bg-paper p-8 md:p-12"
+    >
       <p className="text-xs text-ink-soft">
         <span className="text-accent">*</span> Required field
       </p>
@@ -214,7 +218,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="shadow-raised inline-block bg-gradient-to-br from-accent to-accent-deep px-6 py-3 text-sm font-medium uppercase tracking-wide text-white transition-opacity hover:opacity-90 disabled:opacity-60"
+        className="inline-block bg-accent px-8 py-4 text-sm font-semibold uppercase tracking-[0.12em] text-paper transition-colors hover:bg-accent-deep disabled:opacity-60"
       >
         {status === "submitting" ? "Sending…" : "Send message"}
       </button>

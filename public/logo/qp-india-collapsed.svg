@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 130" width="440" height="260">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&amp;display=swap');
+    </style>
+    <linearGradient id="qGradINC" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#cc6600"/>
+          <stop offset="20%" stop-color="#FF9933"/>
+          <stop offset="40%" stop-color="#ffcc88"/>
+          <stop offset="50%" stop-color="#ffffff"/>
+          <stop offset="60%" stop-color="#ffbb55"/>
+          <stop offset="75%" stop-color="#FF9933"/>
+          <stop offset="88%" stop-color="#ffe0c0"/>
+          <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="pGradINC" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#0a4d0a"/>
+          <stop offset="22%" stop-color="#138808"/>
+          <stop offset="42%" stop-color="#4ccc4c"/>
+          <stop offset="50%" stop-color="#ffffff"/>
+          <stop offset="60%" stop-color="#2eaa2e"/>
+          <stop offset="78%" stop-color="#138808"/>
+          <stop offset="100%" stop-color="#0a4d0a"/>
+    </linearGradient>
+  </defs>
+  <text x="20" y="105" 
+        font-family="Cormorant Garamond, Georgia, serif" 
+        font-weight="600" 
+        font-size="100"
+        fill="url(#qGradINC)">Q</text>
+  <text x="110" y="105" 
+        font-family="Cormorant Garamond, Georgia, serif" 
+        font-weight="600" 
+        font-size="100"
+        fill="url(#pGradINC)">P</text>
+</svg>

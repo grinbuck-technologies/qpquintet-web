@@ -102,6 +102,8 @@ This isn't enforced by the compiler — it exists because that exact phrasing wa
 
 ## Recent Changes
 
+- Red and white redesign (#8): crimson-on-white palette replacing navy, official expanded lockups for both entities (QP Quintet Ventures Canada Inc. and QP Quintet Enterprises Private Limited) via `components/EntityLockup.tsx`, one Contact action in the header instead of two, and a photo-free leadership teaser on the homepage (portraits stay on /about).
+- The trade globe (`components/TradeGlobe.tsx`) is now a true orthographic projection built in `lib/geo.ts`. The two ends of the corridor come from `CORRIDOR_ENDS` in `lib/site-config.ts` as real lat/lon, are labelled by country only, and the route follows the actual great circle, so it always ends on the markers (fixes #4).
 - Added real team portrait photos to the About page (previously initials-only placeholders), with cropping fixed to prevent top-of-head cutoff. See #7.
 
 ## Contributing
