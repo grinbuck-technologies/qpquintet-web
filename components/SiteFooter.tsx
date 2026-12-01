@@ -1,36 +1,54 @@
 import Link from "next/link";
-import { routes, siteConfig, tradeFacts } from "@/lib/site-config";
+import { EntityLockup } from "@/components/EntityLockup";
+import { ENTITIES, navLinks, routes, siteConfig, tradeFacts } from "@/lib/site-config";
 
-/** Site-wide footer with the QP wordmark, corridor fact, a tucked-away bulk-order mention, and copyright line. */
+const COLUMN_HEADING_CLASSES = "font-mono text-[11px] uppercase tracking-[0.16em] text-ink";
+const FOOTER_LINK_CLASSES = "text-ink-soft transition-colors hover:text-accent";
+
+/** Site-wide footer: both entity lockups, site links, head office, and the red copyright strip. */
 export function SiteFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-ink px-6 py-10 text-paper">
-      <div className="mx-auto flex max-w-6xl flex-col gap-6">
-        <div className="flex items-baseline gap-3">
-          <span className="font-wordmark text-gradient-accent text-3xl font-semibold">
-            QP
-          </span>
-          <span className="font-mono text-xs uppercase tracking-widest text-paper/60">
-            {siteConfig.name}
-          </span>
+    <footer className="border-t border-line bg-paper text-sm text-ink-soft">
+      <div className="mx-auto flex max-w-6xl flex-col justify-between gap-12 px-6 py-16 md:flex-row">
+        <div className="flex flex-col gap-5">
+          {Object.values(ENTITIES).map((entity) => (
+            <EntityLockup key={entity.id} entity={entity} className="h-11" />
+          ))}
         </div>
 
-        <p className="border-b border-paper/20 pb-6 font-mono text-sm">
-          {tradeFacts.corridor.label} — {tradeFacts.corridor.value}
-        </p>
+        <div className="flex flex-wrap gap-16">
+          <div className="flex flex-col gap-3">
+            <p className={COLUMN_HEADING_CLASSES}>Company</p>
+            {navLinks.map((link) => (
+              <Link key={link.href} href={link.href} className={FOOTER_LINK_CLASSES}>
+                {link.label}
+              </Link>
+            ))}
+            <Link href={routes.bulkOrder} className={FOOTER_LINK_CLASSES}>
+              Bulk ordering · coming soon
+            </Link>
+          </div>
+          <div className="flex flex-col gap-3">
+            <p className={COLUMN_HEADING_CLASSES}>Head office</p>
+            <p>{siteConfig.headOfficeLocation}</p>
+            <a href={`mailto:${siteConfig.contactEmail}`} className="text-accent hover:text-accent-deep">
+              {siteConfig.contactEmail}
+            </a>
+          </div>
+        </div>
+      </div>
 
-        <p className="font-mono text-xs text-paper/50">
-          Bulk ordering for businesses — coming soon.{" "}
-          <Link href={routes.bulkOrder} className="underline hover:text-paper/80">
-            Learn more
-          </Link>
-        </p>
-
-        <p className="text-xs text-paper/70">
-          &copy; {year} {siteConfig.name}
-        </p>
+      <div className="bg-accent text-paper">
+        <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-3 px-6 py-4 font-mono text-xs tracking-wider">
+          <span>
+            &copy; {year} {siteConfig.name}
+          </span>
+          <span className="uppercase">
+            {tradeFacts.corridor.label} · {tradeFacts.corridor.value}
+          </span>
+        </div>
       </div>
     </footer>
   );

@@ -1,3 +1,6 @@
+import type { Entity } from "@/lib/site-config";
+import { ENTITIES } from "@/lib/site-config";
+import { EntityLockup } from "@/components/EntityLockup";
 import { PersonAvatar } from "@/components/PersonAvatar";
 
 interface Person {
@@ -13,7 +16,7 @@ const INDIA_TEAM: Person[] = [
   {
     name: "Alokesh Banerjee",
     title: "Co-Founder & COO",
-    bio: "Alokesh has spent three decades building companies, not just running them — starting with Machhli Baba Foods, which he founded and grew into a familiar name across Kolkata, and continuing through a term as President of the Calcutta Management Association. At QP Quintet, he runs operations: sourcing, structuring, and making sure the business functions on both sides of the ocean.",
+    bio: "Alokesh has spent three decades building companies, not just running them. He founded Machhli Baba Foods and grew it into a familiar name across Kolkata, and served a term as President of the Calcutta Management Association. At QP Quintet, he runs operations: sourcing, structuring, and making sure the business functions on both sides of the ocean.",
     meta: ["Kolkata, IN", "MBA, IISWBM", "Executive Leadership, IIM Ahmedabad"],
     link: { label: "Check MBF out!", href: "https://machhlibabafries.com/" },
     imageSrc: "/team/alokesh-portrait.jpg",
@@ -21,7 +24,7 @@ const INDIA_TEAM: Person[] = [
   {
     name: "Dr. Sareeha Abubaker",
     title: "Co-Founder & CEO",
-    bio: "Sareeha is a practising Obstetrician and Gynecologist in Kolkata, consulting at Belle Vue, Woodlands, Motherhood, and Medica. She leads QP Quintet alongside her medical practice, bringing the same attentiveness she gives her patients to how the company is run.",
+    bio: "Sareeha is a practising Obstetrician and Gynecologist in Kolkata, consulting at Belle Vue, Woodlands, Motherhood and Medica. She leads QP Quintet alongside her medical practice, bringing the same attentiveness she gives her patients to how the company is run.",
     meta: [
       "Kolkata, IN",
       "Calcutta Medical College",
@@ -73,7 +76,7 @@ const CANADA_TEAM: Person[] = [
   {
     name: "Kavita Uttam",
     title: "Co-Founder & Director",
-    bio: "Kavita built her career in healthcare operations — 17 years across clinical leadership and nuclear medicine safety, work that leaves no room for error. At QP Quintet, she leads research, marketing, and client acquisition, and is usually the one turning a new relationship into a working partnership.",
+    bio: "Kavita built her career in healthcare operations: 17 years across clinical leadership and nuclear medicine safety, work that leaves no room for error. At QP Quintet, she leads research, marketing and client acquisition, and is usually the one turning a new relationship into a working partnership.",
     meta: ["Victoria, CA", "BSc Biology, UBC", "Honours Degree, BCIT"],
     imageSrc: "/team/kavita-portrait.jpeg",
   },
@@ -86,104 +89,76 @@ function FounderLink({ label, href }: { label: string; href: string }) {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="font-mono mt-2 block text-xs uppercase tracking-widest text-accent hover:text-accent-deep"
+      className="self-start font-mono text-xs font-medium uppercase tracking-[0.12em] text-accent hover:text-accent-deep"
     >
-      {label}
+      {label} ↗
     </a>
   );
 }
 
-interface PersonCardProps {
-  person: Person;
-  borderSide: "left" | "right";
-}
-
-/** A single person's card: avatar, name, title, bio, credentials, and an optional external link. */
-function PersonCard({ person, borderSide }: PersonCardProps) {
-  const borderClasses =
-    borderSide === "left"
-      ? "border-l-2 border-navy pl-6 md:pl-8"
-      : "border-r-2 border-navy pr-6 md:pr-8";
-
+/** One person's row: portrait, then name, title, bio, credential chips and an optional external link. */
+function PersonRow({ person }: { person: Person }) {
   return (
-    <div className={borderClasses}>
-      <PersonAvatar name={person.name} imageSrc={person.imageSrc} />
-      <h3 className="font-display mt-5 text-2xl md:text-3xl">{person.name}</h3>
-      <p className="font-label mt-1 text-xs font-bold uppercase tracking-wide text-accent">
-        {person.title}
-      </p>
-      <p className="mt-4 text-ink-soft">{person.bio}</p>
-      <div className="font-mono mt-4 flex flex-wrap gap-x-3 gap-y-1 text-xs uppercase tracking-widest text-ink-soft">
-        {person.meta.map((item, i) => (
-          <span key={item} className="flex items-center gap-x-3">
-            {i > 0 && <span aria-hidden="true">·</span>}
-            {item}
-          </span>
-        ))}
+    <article className="reveal grid grid-cols-1 items-start gap-8 border-b border-line py-12 md:grid-cols-[240px_1fr] md:gap-12">
+      <div className="w-48 md:w-full">
+        <PersonAvatar name={person.name} imageSrc={person.imageSrc} />
       </div>
-      {person.link && (
-        <FounderLink label={person.link.label} href={person.link.href} />
-      )}
-    </div>
+      <div className="flex flex-col gap-4 md:pt-2">
+        <div className="flex flex-col gap-2">
+          <h3 className="font-display text-3xl font-semibold tracking-tight">{person.name}</h3>
+          <p className="font-label text-xs font-bold uppercase tracking-[0.18em] text-accent">{person.title}</p>
+        </div>
+        <p className="max-w-[68ch] text-lg leading-relaxed text-ink-soft">{person.bio}</p>
+        <ul className="flex flex-wrap gap-2">
+          {person.meta.map((item) => (
+            <li
+              key={item}
+              className="border border-line px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider text-ink-soft"
+            >
+              {item}
+            </li>
+          ))}
+        </ul>
+        {person.link && <FounderLink label={person.link.label} href={person.link.href} />}
+      </div>
+    </article>
   );
 }
 
 interface WingSectionProps {
   index: string;
   name: string;
-  cities: string[];
+  entity: Entity;
   team: Person[];
-  borderSide: "left" | "right";
 }
 
-/** A numbered wing header (index, name, city list) followed by its person-card grid. */
-function WingSection({ index, name, cities, team, borderSide }: WingSectionProps) {
+/** A numbered wing header with its entity lockup, followed by one row per person. */
+function WingSection({ index, name, entity, team }: WingSectionProps) {
   return (
-    <section className="py-12 md:py-16">
-      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-line pb-6">
-        <div className="flex items-baseline gap-4">
+    <section className="pt-20 md:pt-28">
+      <div className="reveal flex flex-wrap items-center justify-between gap-6 border-b-2 border-accent pb-7">
+        <div className="flex flex-wrap items-baseline gap-x-5 gap-y-2">
           <span className="font-mono text-sm text-accent">{index}</span>
-          <h2 className="font-display text-3xl md:text-5xl">{name}</h2>
+          <h2 className="font-display text-4xl font-semibold tracking-tight md:text-5xl">{name}</h2>
+          <span className="font-mono text-xs uppercase tracking-[0.16em] text-ink-soft">{entity.basedIn}</span>
         </div>
-        <p className="font-mono text-xs uppercase tracking-widest text-ink-soft">
-          {cities.map((city, i) => (
-            <span key={city}>
-              {i > 0 && " · "}
-              {city}
-            </span>
-          ))}
-        </p>
+        <EntityLockup entity={entity} className="h-11" />
       </div>
-
-      <div className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-x-12 md:gap-y-14">
+      <div>
         {team.map((person) => (
-          <PersonCard key={person.name} person={person} borderSide={borderSide} />
+          <PersonRow key={person.name} person={person} />
         ))}
       </div>
     </section>
   );
 }
 
-/** India/Canada wing sections for the About page, always shown together in full. */
+/** India and Canada wing sections for the About page, each headed by its entity's lockup. */
 export function AboutTeams() {
   return (
-    <div className="mx-auto max-w-6xl px-6">
-      <div className="divide-y divide-line border-t border-line">
-        <WingSection
-          index="01"
-          name="India Wing"
-          cities={["Kolkata", "Gurugram"]}
-          team={INDIA_TEAM}
-          borderSide="left"
-        />
-        <WingSection
-          index="02"
-          name="Canada Wing"
-          cities={["Victoria"]}
-          team={CANADA_TEAM}
-          borderSide="right"
-        />
-      </div>
+    <div className="mx-auto max-w-6xl px-6 pb-24">
+      <WingSection index="01" name="India Wing" entity={ENTITIES.india} team={INDIA_TEAM} />
+      <WingSection index="02" name="Canada Wing" entity={ENTITIES.canada} team={CANADA_TEAM} />
     </div>
   );
 }
